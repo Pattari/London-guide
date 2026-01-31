@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peyman's Bespoke London Tours for Doug and Holly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito+Sans:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #FAFBFC;
+            --bg-secondary: #F0F4F8;
+            --text-primary: #2D3748;
+            --text-secondary: #5A6978;
+            --text-light: #8896A6;
+            --accent: #4A9E9E;
+            --accent-light: #E6F4F4;
+            --accent-warm: #D4A574;
+            --border: #E2E8F0;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito Sans', sans-serif;
+            font-weight: 300;
+            font-size: 17px;
+            line-height: 1.75;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(180deg, var(--white) 0%, var(--bg-primary) 100%);
+            padding: 60px 24px 80px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            opacity: 0.85;
+        }
+
+        .header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(28px, 6vw, 44px);
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .header .subtitle {
+            font-size: 15px;
+            color: var(--text-secondary);
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-inner {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .nav h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 6px 14px;
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Tour Section */
+        .tour-section {
+            padding: 60px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tour-section:last-of-type {
+            border-bottom: none;
+        }
+
+        .tour-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .tour-header .tour-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 24px;
+            opacity: 0.9;
+        }
+
+        .tour-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(24px, 5vw, 32px);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .tour-header .tour-meta {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Stops */
+        .stop {
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .stop::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 40px;
+            bottom: -48px;
+            width: 1px;
+            background: var(--border);
+        }
+
+        .stop:last-child::before {
+            display: none;
+        }
+
+        .stop-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 50%;
+            margin-bottom: 12px;
+        }
+
+        .stop-number.start {
+            background: var(--accent-warm);
+        }
+
+        .stop h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .stop h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .stop p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .stop p:last-child {
+            margin-bottom: 0;
+        }
+
+        .direction {
+            font-style: italic;
+            color: var(--text-light);
+            font-size: 15px;
+            padding-left: 16px;
+            border-left: 2px solid var(--accent-light);
+            margin-top: 16px;
+        }
+
+        /* Intro text */
+        .intro-text {
+            font-size: 18px;
+            color: var(--text-secondary);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        /* Personal note styling */
+        .personal-note {
+            background: var(--accent-light);
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 16px 0;
+            font-style: italic;
+        }
+
+        /* Extras Section */
+        .extras-section {
+            background: var(--bg-secondary);
+            padding: 60px 0;
+        }
+
+        .extras-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .extra-item {
+            background: var(--white);
+            padding: 32px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .extra-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .extra-item p {
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .extra-item p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 48px 24px;
+            background: var(--white);
+            border-top: 1px solid var(--border);
+        }
+
+        .footer p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .footer .heart {
+            color: var(--accent-warm);
+        }
+
+        /* SVG Illustrations */
+        .landmark-sketch {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            margin: 24px auto;
+            display: block;
+            opacity: 0.85;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header {
+                padding: 40px 20px 60px;
+            }
+
+            .tour-section {
+                padding: 40px 0;
+            }
+
+            .stop::before {
+                display: none;
+            }
+
+            .extra-item {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <svg class="header-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Big Ben simplified sketch -->
+            <path d="M40 8L44 16H36L40 8Z" stroke="#4A9E9E" stroke-width="1.5" fill="none"/>
+            <rect x="34" y="16" width="12" height="8" stroke="#4A9E9E" stroke-width="1.5" fill="none"/>
+            <rect x="32" y="24" width="16" height="40" stroke="#4A9E9E" stroke-width="1.5" fill="none"/>
+            <circle cx="40" cy="36" r="6" stroke="#4A9E9E" stroke-width="1.5" fill="none"/>
+            <line x1="40" y1="32" x2="40" y2="36" stroke="#4A9E9E" stroke-width="1.5"/>
+            <line x1="40" y1="36" x2="43" y2="38" stroke="#4A9E9E" stroke-width="1.5"/>
+            <rect x="28" y="64" width="24" height="8" stroke="#4A9E9E" stroke-width="1.5" fill="none"/>
+            <!-- Small decorative elements -->
+            <line x1="20" y1="72" x2="28" y2="72" stroke="#4A9E9E" stroke-width="1" opacity="0.5"/>
+            <line x1="52" y1="72" x2="60" y2="72" stroke="#4A9E9E" stroke-width="1" opacity="0.5"/>
+        </svg>
+        <h1>Peyman's Bespoke London Tours<br>for Doug and Holly</h1>
+        <p class="subtitle">The fascinating places tourists don't normally get to see</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <h2>Jump to a tour</h2>
+            <div class="nav-links">
+                <a href="#city-walk">City of London Walk</a>
+                <a href="#tower-bridge">Tower Bridge & Tate Modern</a>
+                <a href="#little-venice">Little Venice & Kateh</a>
+                <a href="#extras">Bonus Spots</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- Tour 1: City of London -->
+        <section id="city-walk" class="tour-section">
+            <div class="container">
+                <div class="tour-header">
+                    <!-- St Paul's dome sketch -->
+                    <svg class="tour-icon" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M60 20C45 20 35 35 35 50H85C85 35 75 20 60 20Z" stroke="#4A9E9E" stroke-width="1.5" fill="none"/>
+                        <rect x="35" y="50" width="50" height="10" stroke="#4A9E9E" stroke-width="1.5" fill="none"/>
+                        <rect x="30" y="60" width="60" height="35" stroke="#4A9E9E" stroke-width="1.5" fill="none"/>
+                        <rect x="50" y="75" width="20" height="20" stroke="#4A9E9E" stroke-width="1.5" fill="none"/>
+                        <line x1="60" y1="10" x2="60" y2="20" stroke="#4A9E9E" stroke-width="1.5"/>
+                        <circle cx="60" cy="8" r="3" stroke="#4A9E9E" stroke-width="1.5" fill="none"/>
+                        <rect x="25" y="95" width="70" height="8" stroke="#4A9E9E" stroke-width="1.5" fill="none"/>
+                        <!-- columns suggestion -->
+                        <line x1="38" y1="60" x2="38" y2="95" stroke="#4A9E9E" stroke-width="1" opacity="0.5"/>
+                        <line x1="50" y1="60" x2="50" y2="75" stroke="#4A9E9E" stroke-width="1" opacity="0.5"/>
+                        <line x1="70" y1="60" x2="70" y2="75" stroke="#4A9E9E" stroke-width="1" opacity="0.5"/>
+                        <line x1="82" y1="60" x2="82" y2="95" stroke="#4A9E9E" stroke-width="1" opacity="0.5"/>
+                    </svg>
+                    <h2>Walking Tour of the City of London</h2>
+                    <p class="tour-meta">1.5–2 hours · Ending with high tea at the Royal Exchange</p>
+                </div>
+
+                <p class="intro-text">Begin at Bank Underground station – you're right in the heart of the Square Mile, the historic core of London's financial district.</p>
+
+                <div class="stop">
+                    <span class="stop-number">1</span>
+                    <h3>St Stephen Walbrook</h3>
+                    <h4>Wren's "other masterpiece"</h4>
+                    <p>From Bank, walk a minute or two behind Mansion House to St Stephen Walbrook.</p>
+                    <p>I'd like you to start here because this is Christopher Wren's "other masterpiece", a small domed church that far fewer tourists see. Step inside and look up: the proportions of the dome and the calm, ordered interior are beautiful, almost a prototype for St Paul's but on an intimate scale. It's a gentle, contemplative way to begin the walk and a reminder that the City isn't just banks and glass.</p>
+                    <p class="direction">When you're done, head back towards the main Bank junction.</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number">2</span>
+                    <h3>St Michael's, Cornhill & St Michael's Alley</h3>
+                    <h4>Hidden old London</h4>
+                    <p>From Bank junction, walk along Cornhill until you reach St Michael's, Cornhill and the narrow St Michael's Alley beside it.</p>
+                    <p>You don't need to spend long in the church itself unless it takes your fancy; the real magic is outside. Step into St Michael's Alley and you instantly get that "hidden old London" feeling: squeezed‑in passageways, old brick and timber, and a historic tavern tucked into the alleyway. This is one of those spots you'd never find by accident, which is precisely why I want you to see it.</p>
+                    <p class="direction">When you've soaked up the alleyway atmosphere, continue north‑west towards Gresham Street.</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number">3</span>
+                    <h3>Guildhall Yard</h3>
+                    <h4>Municipal heart of the City</h4>
+                    <p>Walk via Prince's Street / Gresham Street to Guildhall Yard.</p>
+                    <p>This open square is the ceremonial and municipal heart of the City. On one side, you've got the Guildhall, the historic seat of the City of London Corporation; around it, later civic buildings in various styles. Under your feet sit the remains of the Roman amphitheatre, its outline traced by a dark curve in the paving. It's a neat place to pause and think about how many layers of government and history are stacked on this one patch of ground.</p>
+                    <p class="direction">From Guildhall Yard, head back east and slightly south towards Leadenhall.</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number">4</span>
+                    <h3>Leadenhall Market</h3>
+                    <h4>And my Deutsche Bank lunches</h4>
+                    <p>Next stop is Leadenhall Market.</p>
+                    <p>This is a glorious Victorian covered market, all glass roofs, painted ironwork and cobbled walkways, sitting on a site that's been used for trading since medieval and even Roman times. Deutsche Bank's old office was right by here, and I used to grab lunch in Leadenhall Market pretty much every day.</p>
+                    <div class="personal-note">As you wander through, imagine me dashing out between meetings to hunt down sandwiches or something less healthy.</div>
+                    <p>If you fancy a drink or a snack, there are plenty of options tucked under the arches.</p>
+                    <p class="direction">When you're ready, it's just a short walk to your rooftop stop.</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number">5</span>
+                    <h3>The Garden at 120</h3>
+                    <h4>A rooftop view over the Square Mile</h4>
+                    <p>From Leadenhall, walk a couple of minutes to 120 Fenchurch Street, home of The Garden at 120.</p>
+                    <p>Take the lift up to the rooftop garden. It's free, relatively low‑stress, and gives you open‑air views over the City – you can look across to the Gherkin, down onto Leadenhall and Lloyd's, over to the Shard and Tower Bridge, and across to St Paul's. Spend a few minutes just walking the perimeter and getting a sense of how compact and vertical the Square Mile really is.</p>
+                    <p class="direction">Come back down to street level and stroll the short distance to Lime Street.</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number">6</span>
+                    <h3>Lloyd's Building</h3>
+                    <h4>The "inside‑out" tower</h4>
+                    <p>Your next stop is the Lloyd's building on Lime Street.</p>
+                    <p>This is the famous "inside‑out" building: all the essential mechanicals – staircases, lifts, ducts, pipes, toilets, and services – are pushed to the outside, leaving the interior as one large, flexible space for the Lloyd's insurance market. Designed by Richard Rogers and completed in the mid‑1980s, it brought a high‑tech, industrial aesthetic right into the medieval street grid of the City. It's now Grade I listed, which is remarkable for such a recent building. Walk a slow loop around it and enjoy the sheer oddness of seeing all the building's guts exposed.</p>
+                    <p class="direction">From here, turn your attention north‑east towards Liverpool Street.</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number">7</span>
+                    <h3>Victorian Bath House</h3>
+                    <h4>The stubborn Turkish hammam</h4>
+                    <p>Head up towards Liverpool Street and New Broad Street to find the Victorian Bath House.</p>
+                    <p>This tiny, ornate little building started life in 1895 as a Victorian Turkish bath, most of the complex hidden underground. The story I love is that when the area was being redeveloped, the owner wouldn't sell, so the developers simply built new offices all around it. Today it's a bar/events space, but from the outside you still see a Moorish‑style jewel marooned in a modern plaza – a stubborn survivor from another era.</p>
+                    <p class="direction">When you've seen it, start strolling back towards Bank.</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number" style="background: var(--accent-warm);">8</span>
+                    <h3>The Royal Exchange</h3>
+                    <h4>Finish with high tea at Fortnum's</h4>
+                    <p>Walk back through the streets of the Square Mile towards Bank junction and the Royal Exchange.</p>
+                    <p>The Royal Exchange has been the commercial heart of London since the 16th century in one form or another, and today its central courtyard is home to Fortnum's Bar & Restaurant. This is where you can end your walk with high tea. It's a suitably civilised way to finish.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Tour 2: Tower Bridge -->
+        <section id="tower-bridge" class="tour-section">
+            <div class="container">
+                <div class="tour-header">
+                    <!-- Tower Bridge sketch -->
+                    <svg class="tour-icon" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Left tower -->
+                        <rect x="20" y="40" width="18" height="50" stroke="#4A9E9E" stroke-width="1.5" fill="none"/>
+                        <path d="M20 40L29 25L38 40" stroke="#4A9E9E" stroke-width="1.5" fill="none"/>
+                        <!-- Right tower -->
+                        <rect x="82" y="40" width="18" height="50" stroke="#4A9E9E" stroke-width="1.5" fill="none"/>
+                        <path d="M82 40L91 25L100 40" stroke="#4A9E9E" stroke-width="1.5" fill="none"/>
+                        <!-- Upper walkway -->
+                        <rect x="38" y="35" width="44" height="6" stroke="#4A9E9E" stroke-width="1.5" fill="none"/>
+                        <!-- Road level -->
+                        <line x1="10" y1="75" x2="20" y2="75" stroke="#4A9E9E" stroke-width="1.5"/>
+                        <line x1="38" y1="75" x2="82" y2="75" stroke="#4A9E9E" stroke-width="1.5"/>
+                        <line x1="100" y1="75" x2="110" y2="75" stroke="#4A9E9E" stroke-width="1.5"/>
+                        <!-- Water suggestion -->
+                        <path d="M15 95 Q30 92 45 95 Q60 98 75 95 Q90 92 105 95" stroke="#4A9E9E" stroke-width="1" opacity="0.4"/>
+                        <path d="M15 100 Q30 97 45 100 Q60 103 75 100 Q90 97 105 100" stroke="#4A9E9E" stroke-width="1" opacity="0.3"/>
+                    </svg>
+                    <h2>A Day Around Tower Bridge, Shad Thames & Tate Modern</h2>
+                    <p class="tour-meta">Full day · Book lunch at Le Pont de la Tour</p>
+                </div>
+
+                <p class="intro-text">I'd suggest you book lunch at Le Pont de la Tour restaurant and then use the time before and after to explore this part of London on foot.</p>
+
+                <div class="stop">
+                    <span class="stop-number start">Start</span>
+                    <h3>The Monument</h3>
+                    <h4>Monument Underground</h4>
+                    <p>Start at Monument Underground. Right outside is The Monument to the Great Fire of London – a tall stone column put up in the 1670s to commemorate the Great Fire of 1666. It's 202 feet high and stands 202 feet from the bakery in Pudding Lane where the fire started, which gives you a sense of how tightly packed the old City was. You don't have to climb it, but it's worth a quick look and a moment to imagine the whole area around you in flames and then rebuilt.</p>
+                    <p class="direction">From here, walk east towards the river and our first real stop.</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number">1</span>
+                    <h3>St Dunstan‑in‑the‑East</h3>
+                    <h4>One of my favourite spots in London</h4>
+                    <p>This is one of my favourite spots in London: an ancient parish church, badly bombed in the Second World War and never rebuilt as a church. Instead, the City turned the ruins into a public garden, which I love given that this is some of the most expensive real estate in the world.</p>
+                    <div class="personal-note">You sit among stone arches and window tracery covered in ivy, with trees and a little fountain where the nave once was, and the modern City just hums around you.</div>
+                    <p class="direction">When you're ready, wander down towards the river and along to the Tower.</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number">2</span>
+                    <h3>Tower of London</h3>
+                    <h4>Seen from outside</h4>
+                    <p>You'll naturally come to the Tower of London. If you've never been inside and desperately want to, you can do that, but for this particular walk, I'd say: have a really good look from the outside – the walls, the moat, the way it sits on the river – and keep moving. Going in will swallow the rest of the day, and I honestly don't think it's the best use of your time on this route.</p>
+                    <p class="direction">From the Tower, head up the slope towards Tower Hill.</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number">3</span>
+                    <h3>Roman City Wall at Tower Hill</h3>
+                    <h4>Roman Britain, still standing</h4>
+                    <p>Just above the Tower, near Tower Hill Tube, you'll find one of the best surviving stretches of Roman city wall.</p>
+                    <p>This is the kind of stuff that fascinates me: this is Roman Britain, and parts of the late Roman defensive wall are still standing right here on the edge of modern London. You'll see a big section of masonry with a statue of Emperor Trajan in front of it. It's also worth knowing that other fragments of this wall are still dotted around the old City, often preserved beside or even inside later buildings. Once you know that, you start noticing how the Roman footprint still shapes London.</p>
+                    <p class="direction">Then drop back down slightly towards the river.</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number">4</span>
+                    <h3>All Hallows by the Tower</h3>
+                    <h4>Go inside, especially the crypt</h4>
+                    <p>Next stop is All Hallows by the Tower, on Byward Street opposite the Tower. Founded in 675, All Hallows is regarded as the oldest church in the City of London.</p>
+                    <p>Please go inside this one, and then head down to the crypt. The main church you walk into was badly damaged in the Blitz and rebuilt, but it's still a lovely, calm space. Underneath, in the crypt, is where it gets really interesting: you can see traces of Roman London, Saxon and medieval remains, and various artefacts uncovered on the site. It's a compact but very rich little time capsule.</p>
+                    <p class="direction">When you come back up, it's time to head for the bridge itself.</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number">5</span>
+                    <h3>Crossing Tower Bridge</h3>
+                    <h4>Late‑Victorian engineering theatre</h4>
+                    <p>From All Hallows, walk up onto Tower Bridge and cross on the pedestrian walkways at road level.</p>
+                    <p>Tower Bridge is a piece of late‑Victorian engineering theatre – all steel structure dressed up in stone, twin towers, and those bascules that can still lift for ships. As you walk, look back at the Tower and the City skyline on one side, and downriver towards Canary Wharf on the other. No tickets needed for this bit, just stroll and enjoy.</p>
+                    <p class="direction">At the far (south) end, follow the stairs or lift down to the riverside.</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number">6</span>
+                    <h3>Shad Thames & Anchor Brewhouse</h3>
+                    <h4>One of my favourite neighbourhoods</h4>
+                    <p>Once you're down by the river, almost immediately you'll find yourself in Shad Thames. This is one of my favourite neighbourhoods in London: a canyon‑like street of old warehouses, with iron walkways overhead and the river just off to your left.</p>
+                    <div class="personal-note">As you walk east along Shad Thames, you'll pass the Anchor Brewhouse, the handsome brewery complex right on the water where Elizabeth and I lived during our "cool phase". Yes – we were cool people once upon a time.</div>
+                    <p>Take your time to explore the area: duck into the little lanes, look at the old warehouse details, and have a nose around the shops and galleries.</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number">7</span>
+                    <h3>Lunch at Le Pont de la Tour</h3>
+                    <h4>Our old hangout</h4>
+                    <p>Your lunch spot is Le Pont de la Tour, on the river at Shad Thames, with one of the best views back to Tower Bridge – and my and Elizabeth's old hangout!</p>
+                    <p>This was originally part of Sir Terence Conran's (the famed 60's designer) Butler's Wharf restaurant project, which really helped turn this stretch of the Thames into a proper residential and dining destination. The ownership has changed hands since, but the Conran DNA is still there in the terrace and the design.</p>
+                    <p class="direction">After lunch, if you still have some energy, I'd encourage you to keep walking.</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number">8</span>
+                    <h3>Walk West to Tate Modern</h3>
+                    <h4>Optional afternoon · 1.5–2 miles</h4>
+                    <p>From Le Pont de la Tour, keep to the south bank of the Thames and walk west towards Tate Modern. I should warn you: it's roughly 1.5–2 miles, so allow 30–40 minutes of actual walking, more if you stop. But it's one of the best riverside walks in London.</p>
+                    <p>On the way, you can:</p>
+                    <p>• Cut through <strong>Hay's Galleria</strong>, with its big glass roof and old wharf bones<br>
+                    • Glimpse or detour to <strong>HMS Belfast</strong> in the river<br>
+                    • Pass the London Bridge / The Shard area and, slightly inland, <strong>Southwark Cathedral</strong> and <strong>Borough Market</strong> if you feel like a food or coffee stop<br>
+                    • Continue along Bankside, with <strong>Shakespeare's Globe</strong> and various cafés</p>
+                    <p class="direction">You can bail out at any point if you're tired.</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number" style="background: var(--accent-warm);">9</span>
+                    <h3>Tate Modern</h3>
+                    <h4>Even just for the building</h4>
+                    <p>When you get to Tate Modern, I'd encourage you to at least go inside the building, even if you don't feel like doing the full gallery thing.</p>
+                    <p>The museum lives in the old Bankside Power Station, so the main entrance brings you into the vast Turbine Hall – it's an experience just walking into that huge, industrial space. You can wander up a level or two, look out across the river towards St Paul's, and then decide how much art you're in the mood for. The permanent collection is free; big temporary shows may need tickets.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Tour 3: Little Venice -->
+        <section id="little-venice" class="tour-section">
+            <div class="container">
+                <div class="tour-header">
+                    <!-- Canal boat sketch -->
+                    <svg class="tour-icon" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Narrowboat -->
+                        <path d="M15 60 L20 70 L100 70 L105 60 L15 60Z" stroke="#4A9E9E" stroke-width="1.5" fill="none"/>
+                        <rect x="30" y="50" width="50" height="10" stroke="#4A9E9E" stroke-width="1.5" fill="none"/>
+                        <!-- Windows -->
+                        <rect x="35" y="53" width="6" height="4" stroke="#4A9E9E" stroke-width="1" fill="none"/>
+                        <rect x="45" y="53" width="6" height="4" stroke="#4A9E9E" stroke-width="1" fill="none"/>
+                        <rect x="55" y="53" width="6" height="4" stroke="#4A9E9E" stroke-width="1" fill="none"/>
+                        <rect x="65" y="53" width="6" height="4" stroke="#4A9E9E" stroke-width="1" fill="none"/>
+                        <!-- Chimney -->
+                        <rect x="75" y="42" width="4" height="8" stroke="#4A9E9E" stroke-width="1.5" fill="none"/>
+                        <!-- Tiller -->
+                        <line x1="95" y1="55" x2="102" y2="50" stroke="#4A9E9E" stroke-width="1.5"/>
+                        <!-- Water -->
+                        <path d="M10 80 Q25 77 40 80 Q55 83 70 80 Q85 77 100 80 Q107 82 110 80" stroke="#4A9E9E" stroke-width="1" opacity="0.4"/>
+                        <path d="M10 85 Q25 82 40 85 Q55 88 70 85 Q85 82 100 85 Q107 87 110 85" stroke="#4A9E9E" stroke-width="1" opacity="0.3"/>
+                        <!-- Trees suggestion -->
+                        <circle cx="20" cy="35" r="8" stroke="#4A9E9E" stroke-width="1" opacity="0.3" fill="none"/>
+                        <line x1="20" y1="43" x2="20" y2="50" stroke="#4A9E9E" stroke-width="1" opacity="0.3"/>
+                        <circle cx="100" cy="32" r="10" stroke="#4A9E9E" stroke-width="1" opacity="0.3" fill="none"/>
+                        <line x1="100" y1="42" x2="100" y2="50" stroke="#4A9E9E" stroke-width="1" opacity="0.3"/>
+                    </svg>
+                    <h2>Walk Along Little Venice Canals & Finish with Dinner at Kateh</h2>
+                    <p class="tour-meta">Evening walk · Book dinner at Kateh (Persian Restaurant)</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number start">Start</span>
+                    <h3>Getting to the Canal</h3>
+                    <h4>From Paddington Station</h4>
+                    <p>Start by taking the tube to Paddington – any line that gets you there is fine.</p>
+                    <p>From the tube, follow the signs up into the main rail station (the big arched Brunel train shed). You want to head towards the mainline platforms, then walk along the concourse towards the higher‑numbered platforms – roughly up by Platform 6 – where there's a covered walkway that takes you all the way to the back of the station.</p>
+                    <p>Keep following that passage until you hit the end, then take the stairs up and out the back of the station, where it opens out onto the modern Paddington Basin and canal area. Once you're outside, turn left and start following the water. There are usually purple or local wayfinding signs for "Regent's Canal" or "Little Venice".</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number">1</span>
+                    <h3>Walking Along the Canal</h3>
+                    <h4>Paddington Basin to Little Venice</h4>
+                    <p>From here, just amble along the towpath with the water on one side and a mix of glassy new buildings, houseboats, and cafés on the other. This bit is Paddington Basin, and you'll often see brightly painted boats moored up that double as coffee spots, bars, or little restaurants – including the very colourful Australian café boats like Darcie & May Green near the start.</p>
+                    <p>As you keep going, the modern stuff gives way to a more residential, leafy feel. The path is simple: stay on the canal, ignore any urge to dive back to the road too early, and just enjoy the boats, bridges, and the odd bit of canal‑side art. It's a very gentle, flat, easy walk – think 10–15 minutes of strolling from Paddington to the heart of Little Venice itself.</p>
+                    <p>You'll know you've reached Little Venice when the canal opens out into a wider pool with canals branching off and a little island in the middle. This is the junction where the Paddington arm of the Grand Union Canal meets the Regent's Canal – it's a pretty, slightly surreal pocket of water and trees tucked in among grand stucco houses.</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number">2</span>
+                    <h3>Using Google Maps</h3>
+                    <h4>So you don't overshoot</h4>
+                    <p>Because canal paths can feel a bit "samey" after a while, I'd strongly recommend you pull up a walking route on Google Maps: set it from "Paddington Station" to "Kateh, Warwick Place" and choose the walking option along the canal. That way you will know when to leave the towpath and head up to street level, rather than wandering off too early or marching happily on towards Camden by accident.</p>
+                    <div class="personal-note">Roughly speaking, once you've pottered around the Little Venice pool, you'll peel away from the water and into the surrounding streets of Maida Vale/Warwick Avenue – this is my parents' neighbourhood – pretty residential roads with big trees, white terraces, and the odd mews. It is very glam, BUT my parents are in a postage-stamp-sized one-bedroom apartment, with, admittedly, a great canal view.</div>
+                    <p>The neighbourhood is very civilised and calm, so don't worry if you stray a block or two off the "perfect" route; you'll still end up with a nice walk.</p>
+                </div>
+
+                <div class="stop">
+                    <span class="stop-number" style="background: var(--accent-warm);">3</span>
+                    <h3>Dinner at Kateh</h3>
+                    <h4>Persian restaurant on Warwick Place</h4>
+                    <p>Your target is Kateh, a tiny, extremely popular Persian restaurant tucked away on Warwick Place, just back from the canal near Warwick Avenue.</p>
+                    <p>It really is small – a handful of tables upstairs, with more seating downstairs and a little terrace – <strong>book a reservation in advance</strong>; they regularly fill up, and it's not the sort of place you can reliably just stroll into.</p>
+                    <p>The food is excellent, and the restaurant has a neighbourhood feel rather than a "big night out" vibe, which is exactly why it's worth the visit. The canal stroll is a bit of London that most tourists miss, and then you're tucked away in a cosy spot with seriously good Persian cooking.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Extras Section -->
+        <section id="extras" class="extras-section">
+            <div class="container">
+                <h2>Other Notable Places</h2>
+
+                <div class="extra-item">
+                    <h3>The Grenadier Pub</h3>
+                    <p><strong>Knightsbridge (Harrods neighbourhood)</strong></p>
+                    <p>The Grenadier is one of those pubs that feels like you've stumbled into a secret corner of old London, five minutes from Knightsbridge and Hyde Park Corner. It sits down a quiet mews off Belgrave Square, so you get creaky floors, low ceilings and a cosy, almost village‑y atmosphere rather than a busy "High Street" pub vibe.</p>
+                    <p>It started life around 1720 as an officers' mess for the Foot Guards and only became a public house in 1818, later taking the name "The Grenadier" in honour of the Grenadier Guards and their role at Waterloo. Inside, it leans into the history: yellowed clippings on the walls, a ceiling plastered with banknotes meant to "pay off" an old gambling debt, and a snug bar that does proper British pub food and cask ales – they also used to serve a pretty mean 'Bloody Mary'.</p>
+                    <p>It's also famous (or notorious) for being "one of London's most haunted pubs", supposedly by the ghost of a young officer beaten to death after cheating at cards – hence all the money on the ceiling!</p>
+                    <p>In practice, it's small, popular, and can be very busy, so it's worth going slightly off‑peak mid-week (avoid Thursday – that's UK's drinking with colleagues day!!) or being prepared to stand with a drink before you get a table.</p>
+                </div>
+
+                <div class="extra-item">
+                    <h3>The Good Earth Chinese Restaurant</h3>
+                    <p><strong>Knightsbridge (the other end)</strong></p>
+                    <p>The Good Earth has been around forever! As I told you, I used to save money during my college days (Imperial College isn't far from the restaurant) to go there once every few months.</p>
+                    <div class="personal-note">I used to, and still love, the dry shredded beef and the crispy seaweed if you go there.</div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Made with <span class="heart">♥</span> for Doug & Holly</p>
+        <p style="font-size: 14px; margin-top: 8px; color: var(--text-light);">I must stop here – otherwise, I'll go on for hours.<br>I'll text you if I come up with more MUST Do's!</p>
+    </footer>
+
+</body>
+</html>
